@@ -80,3 +80,7 @@ SELECT match_id, fixture, base_ticket_pri FROM matches WHERE tournament_cate ='C
 -- Query 2: Search for all users whose full names start with 'Tanvir' or contain the phrase 'Haque' (case-insensitive).
 
 SELECT user_id, full_name,email FROM users WHERE full_name ILIKE 'Tanvir%' OR full_name ILIKE '%Haque%'
+
+-- Query 3: Retrieve all booking records where the payment status is missing (NULL), replacing the empty result with 'Action Required'.
+-- Concepts used: IS NULL, COALESCE
+SELECT booking_id,user_id,match_id, COALESCE(payment_status, 'Action Required') as systematic_status  FROM bookings WHERE payment_status IS NULL;
