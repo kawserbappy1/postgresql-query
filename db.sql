@@ -1,15 +1,15 @@
-// create a database named football
+--  create a database named football
 
 create database football
 
-//drop previous table
+-- drop previous table
 
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS bookings;
 DROP TABLE IF EXISTS mathches;
 
 
-// create user table 
+--  create user table 
 CREATE TABLE users(
   user_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   full_name VARCHAR(100) NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE users(
   updated_at TIMESTAMPTZ DEFAULT NOW()
 )
 
-//insert some demo data to the user table 
+-- insert some demo data to the user table 
 INSERT INTO users(full_name,email,role,phone_number)
 VALUES
 ( 'Tanvir Rahman', 'tanvir@mail.com', 'Football Fan', '+8801711111111'),
@@ -28,7 +28,7 @@ VALUES
 ( 'Sajjad Rahman', 'sajjad@mail.com', 'Ticket Manager', '+8801733333333'),
 ('Jannat Ara', 'jannat@mail.com', 'Football Fan', NULL);
 
-//create matches table and insert some demo VALUES
+-- create matches table and insert some demo VALUES
 
 CREATE TABLE matches(
   match_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -46,7 +46,7 @@ INSERT INTO Matches (fixture, tournament_cate, base_ticket_pri, match_status) VA
 ( 'Juventus vs Roma', 'Serie A', 80.00, 'Available');
 
 
-// create bookings table and insert some demo data
+--  create bookings table and insert some demo data
 
 CREATE TABLE bookings(
   booking_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -72,3 +72,7 @@ VALUES
 (2,1,'A-13','Confirmed',150),
 (2,1,NULL,NULL,150),
 (3,2,'C-20','Pending',120);
+
+-- Query 1: Retrieve all upcoming football matches belonging to the 'Champions League' where the match status is 'Available'.
+
+SELECT match_id, fixture, base_ticket_pri FROM matches WHERE tournament_cate ='Champions League' AND match_status ='Available' 
