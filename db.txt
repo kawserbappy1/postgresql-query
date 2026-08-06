@@ -27,3 +27,20 @@ VALUES
 ( 'Asif Haque', 'asif@mail.com', 'Football Fan', '+8801722222222'),
 ( 'Sajjad Rahman', 'sajjad@mail.com', 'Ticket Manager', '+8801733333333'),
 ('Jannat Ara', 'jannat@mail.com', 'Football Fan', NULL);
+
+//create matches database and insert some demo VALUES
+
+CREATE TABLE matches(
+  match_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  fixture VARCHAR(100) NOT NULL,
+  tournament_cate VARCHAR(50) NOT NULL,
+  base_ticket_pri DECIMAL(10,2) NOT NULL,
+  match_status VARCHAR(30) NOT NULL
+)
+
+INSERT INTO Matches (fixture, tournament_cate, base_ticket_pri, match_status) VALUES
+('Real Madrid vs Barcelona', 'Champions League', 150.00, 'Available'),
+( 'Man City vs Liverpool', 'Premier League', 120.00, 'Selling Fast'),
+( 'Bayern Munich vs PSG', 'Champions League', 130.00, 'Available'),
+( 'AC Milan vs Inter Milan', 'Serie A', 90.00, 'Sold Out'),
+( 'Juventus vs Roma', 'Serie A', 80.00, 'Available');
