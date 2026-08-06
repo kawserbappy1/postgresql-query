@@ -28,7 +28,7 @@ VALUES
 ( 'Sajjad Rahman', 'sajjad@mail.com', 'Ticket Manager', '+8801733333333'),
 ('Jannat Ara', 'jannat@mail.com', 'Football Fan', NULL);
 
-//create matches database and insert some demo VALUES
+//create matches table and insert some demo VALUES
 
 CREATE TABLE matches(
   match_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -44,3 +44,31 @@ INSERT INTO Matches (fixture, tournament_cate, base_ticket_pri, match_status) VA
 ( 'Bayern Munich vs PSG', 'Champions League', 130.00, 'Available'),
 ( 'AC Milan vs Inter Milan', 'Serie A', 90.00, 'Sold Out'),
 ( 'Juventus vs Roma', 'Serie A', 80.00, 'Available');
+
+
+// create bookings table and insert some demo data
+
+CREATE TABLE bookings(
+  booking_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id INT NOT NULL,
+  match_id INT NOT NULL,
+  seat_number VARCHAR(20),
+  payment_status VARCHAR(30),
+  total_cost DECIMAL(10,2) NOT NULL,
+
+  CONSTRAINT fk_user
+      FOREIGN KEY(user_id)
+      REFERENCES users(user_id),
+  CONSTRAINT fk_match
+      FOREIGN KEY(match_id)
+      REFERENCES matches(match_id)
+)
+
+INSERT INTO bookings
+(user_id,match_id,seat_number,payment_status,total_cost)
+VALUES
+(1,1,'A-12','Confirmed',150),
+(1,2,'B-04','Confirmed',120),
+(2,1,'A-13','Confirmed',150),
+(2,1,NULL,NULL,150),
+(3,2,'C-20','Pending',120);
