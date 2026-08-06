@@ -1,0 +1,22 @@
+// create a database named football
+
+create database football
+
+//drop previous table
+
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS bookings;
+DROP TABLE IF EXISTS mathches;
+
+
+// create user table 
+CREATE TABLE users(
+  user_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  role VARCHAR(100) NOT NULL DEFAULT 'Football Fan',
+  phone_number TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+)
+
